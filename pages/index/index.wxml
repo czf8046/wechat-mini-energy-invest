@@ -1,0 +1,68 @@
+<view class="page">
+  <view class="card">
+    <view class="title">第一步：输入默认参数值（13 个）</view>
+    <view class="subtitle">假设其他参数不变，仅电价参数影响</view>
+
+    <view class="grid">
+      <block wx:for="{{paramKeys}}" wx:key="*this">
+        <view class="field">
+          <text class="label">{{item}}</text>
+          <input
+            class="input"
+            type="digit"
+            value="{{params[item]}}"
+            data-key="{{item}}"
+            bindinput="onInputParam"
+          />
+        </view>
+      </block>
+    </view>
+
+    <view class="field target">
+      <text class="label">目标 B32</text>
+      <input
+        class="input"
+        type="digit"
+        value="{{params.B32}}"
+        data-key="B32"
+        bindinput="onInputParam"
+      />
+    </view>
+
+    <view class="actions">
+      <button size="mini" bindtap="onResetDefaults">恢复默认</button>
+      <button size="mini" bindtap="onUseExcelBaseline">一键使用 Excel 当前值</button>
+      <button type="primary" size="mini" bindtap="onCalculateTap">计算预览</button>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{result}}">
+    <view class="title">计算结果预览</view>
+    <view class="row">
+      <text class="k">输入目标 B32</text>
+      <text class="v">{{result.display.targetB32}}</text>
+    </view>
+    <view class="row">
+      <text class="k">当前 B32（默认参数）</text>
+      <text class="v">{{result.display.baseB32}}</text>
+    </view>
+    <view class="row">
+      <text class="k">敏感度 dB32/dB27</text>
+      <text class="v">{{result.display.sensitivity}}</text>
+    </view>
+
+    <view class="row" wx:if="{{result.solved}}">
+      <text class="k">反算 B27</text>
+      <text class="v success">{{result.display.b27}}</text>
+    </view>
+    <view class="row" wx:if="{{result.solved}}">
+      <text class="k">反算 B28（当前峰电价差）</text>
+      <text class="v success">{{result.display.b28}}</text>
+    </view>
+    <view class="row" wx:if="{{result.solved}}">
+      <text class="k">回代校验 B32</text>
+      <text class="v">{{result.display.checkB32}}</text>
+    </view>
+    <view class="hint {{result.solved ? 'ok' : 'warn'}}">{{result.message}}</view>
+  </view>
+</view>
